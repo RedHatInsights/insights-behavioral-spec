@@ -179,6 +179,9 @@ def aggregator_storage_environment(context):
         prefix + "PG_USERNAME": context.aggregator_database_user,
         prefix + "PG_PASSWORD": context.aggregator_database_password,
         prefix + "PG_PARAMS": "sslmode=disable",
+        # the service enforces the disabled rules only for this organization
+        # (temporary, CCXDEV-17172), the scenarios disable rules for org 1
+        "DISABLED_RULES_TEST_ORG_ID": "1",
     }
 
 
